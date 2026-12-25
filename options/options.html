@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Alt Zoom settings</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="options.css">
+  <script src="../settings.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Alt Zoom</h1>
+        <p>Hold <span id="trigger">Alt</span> and scroll to zoom. Press Esc to go back to 100%.</p>
+      </div>
+    </header>
+
+    <fieldset>
+      <legend>Zoom while holding</legend>
+      <div class="choices">
+        <label><input type="radio" name="mode" value="0"><span>Alt</span></label>
+        <label><input type="radio" name="mode" value="1"><span>Right mouse button</span></label>
+        <label><input type="radio" name="mode" value="2"><span>Left mouse button</span></label>
+        <label><input type="radio" name="mode" value="3"><span>Ctrl</span></label>
+      </div>
+      <p class="note" id="mode-note" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Speed</legend>
+      <div class="choices">
+        <label><input type="radio" name="speed" value="0"><span>Slower</span></label>
+        <label><input type="radio" name="speed" value="1"><span>Normal</span></label>
+        <label><input type="radio" name="speed" value="2"><span>Faster</span></label>
+        <label><input type="radio" name="speed" value="3"><span>Custom</span></label>
+      </div>
+      <label class="custom" data-for="speed">Custom speed, from 0.025 to 2
+        <input type="number" name="speedCustom" min="0.025" max="2" step="0.025"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Smoothness</legend>
+      <div class="choices">
+        <label><input type="radio" name="smoothness" value="0"><span>Off</span></label>
+        <label><input type="radio" name="smoothness" value="1"><span>Normal</span></label>
+        <label><input type="radio" name="smoothness" value="2"><span>High</span></label>
+        <label><input type="radio" name="smoothness" value="3"><span>Custom</span></label>
+      </div>
+      <label class="custom" data-for="smoothness">Steps, from 1 to 20
+        <input type="number" name="smoothnessCustom" min="1" max="20" step="1"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><label for="offSites">Turn off on these sites</label></legend>
+      <textarea id="offSites" name="offSites" rows="3" spellcheck="false" placeholder="maps.example.com" aria-describedby="sites-note"></textarea>
+      <p class="note" id="sites-note">One site per line. Its subdomains are included.</p>
+    </fieldset>
+
+    <details id="advanced">
+      <summary>Advanced</summary>
+      <div class="rows">
+        <label class="row"><input type="checkbox" name="fixTouchpadScroll">
+          <span>Ignore small scroll movements<small>So a light touch on a touchpad doesn't start a zoom.</small></span></label>
+        <label class="row sub">Movement needed, from 1 to 200
+          <input type="number" name="fixTouchpadScrollThreshold" data-needs="fixTouchpadScroll" min="1" max="200" step="1"></label>
+
+        <label class="row"><input type="checkbox" name="fixFixed">
+          <span>Keep headers and bars in place<small>For fixed and sticky parts of the page.</small></span></label>
+        <label class="row sub"><input type="checkbox" name="fixFixedTransparency" data-needs="fixFixed">
+          <span>Make them see-through while zoomed</span></label>
+
+        <label class="row"><input type="checkbox" name="fixAbsolute">
+          <span>Keep menus and tooltips on the screen<small>For the ones that open while you are zoomed in.</small></span></label>
+        <label class="row sub"><input type="checkbox" name="fixAbsoluteBorder" data-needs="fixAbsolute">
+          <span>Outline the moved ones in red, to find problems</span></label>
+      </div>
+    </details>
+
+    <footer>
+      <p id="status" role="status">Changes are saved as you make them.</p>
+      <button type="button" id="defaults">Reset to defaults</button>
+    </footer>
+  </main>
+</body>
+</html>
